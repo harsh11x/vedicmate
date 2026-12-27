@@ -143,20 +143,29 @@ class _AppInitializationWrapperState extends State<AppInitializationWrapper> {
     if (!_isInitialized) {
       return MaterialApp(
         home: Scaffold(
-          backgroundColor: Colors.white,
-          body: Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Image.asset(
-                  'assets/images/logo.png',
-                  width: 220,
-                  height: 220,
-                  errorBuilder: (_, __, ___) => const Icon(Icons.star, size: 80, color: Colors.orange),
-                ),
-                const SizedBox(height: 24),
-                const CircularProgressIndicator(color: Colors.orange),
-              ],
+          backgroundColor: AppTheme.divineBackground,
+          body: Container(
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: AppTheme.warmGlassGradient,
+              ),
+            ),
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Image.asset(
+                    'assets/images/logo.png',
+                    width: 220,
+                    height: 220,
+                    errorBuilder: (_, __, ___) => const Icon(Icons.star, size: 80, color: AppTheme.divineGold),
+                  ),
+                  const SizedBox(height: 24),
+                  const CircularProgressIndicator(color: AppTheme.divineGold, strokeWidth: 3),
+                ],
+              ),
             ),
           ),
         ),

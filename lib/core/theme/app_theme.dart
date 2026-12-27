@@ -68,6 +68,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.iOS: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.android: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.macOS: _SmoothPageTransitionsBuilder(),
+        },
+      ),
       primaryColor: divineGoldLight,
       scaffoldBackgroundColor: darkBackground,
       colorScheme: ColorScheme.dark(
@@ -277,6 +284,13 @@ class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.iOS: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.android: _SmoothPageTransitionsBuilder(),
+          TargetPlatform.macOS: _SmoothPageTransitionsBuilder(),
+        },
+      ),
       primaryColor: divinePrimary,
       scaffoldBackgroundColor: divineBackground,
 
@@ -399,6 +413,48 @@ class AppTheme {
             color: divineSurface, fontWeight: FontWeight.w700),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+    );
+  }
+
+  // ===========================================================================
+  // LIQUID GLASS HELPERS
+  // ===========================================================================
+  static const List<Color> warmGlassGradient = [
+    Color(0xFFFFF7EC),
+    Color(0xFFF6E7D2),
+    Color(0xFFEFD9BC),
+  ];
+  static const List<Color> darkGlassGradient = [
+    Color(0xFF17130F),
+    Color(0xFF211B16),
+    Color(0xFF2A2119),
+  ];
+}
+
+/// A soft, smooth page transition used across the app for a fluid feel.
+class _SmoothPageTransitionsBuilder extends PageTransitionsBuilder {
+  const _SmoothPageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) {
+    final curved = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween<Offset>(begin: const Offset(0, 0.04), end: Offset.zero)
+            .animate(curved),
+        child: child,
       ),
     );
   }

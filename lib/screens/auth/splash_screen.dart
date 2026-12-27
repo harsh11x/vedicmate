@@ -4,6 +4,7 @@ import '../../core/theme/app_theme.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../providers/auth_provider.dart';
+import '../../widgets/liquid_glass.dart';
 
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
@@ -37,29 +38,30 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppTheme.divineBackground,
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              width: 220,
-              height: 220,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppTheme.divineSurface,
-                boxShadow: AppTheme.softShadow,
+      body: WarmAuroraBackground(
+        child: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              LiquidGlass(
+                width: 220,
+                height: 220,
+                borderRadius: BorderRadius.circular(999),
+                blur: 24,
+                tint: AppTheme.warmGlassGradient.last,
+                padding: const EdgeInsets.all(24),
+                child: Image.asset(
+                  'assets/images/logo.png',
+                  fit: BoxFit.contain,
+                ).animate().scale(duration: 800.ms, curve: Curves.easeOutBack),
               ),
-              padding: const EdgeInsets.all(24),
-              child: Image.asset(
-                'assets/images/logo.png',
-                fit: BoxFit.contain,
-              ).animate().scale(duration: 800.ms, curve: Curves.easeOutBack),
-            ),
-            const SizedBox(height: 32),
-            const CircularProgressIndicator(
-              color: AppTheme.divinePrimary,
-            ),
-          ],
+              const SizedBox(height: 32),
+              const CircularProgressIndicator(
+                color: AppTheme.divineGold,
+                strokeWidth: 3,
+              ),
+            ],
+          ),
         ),
       ),
     );

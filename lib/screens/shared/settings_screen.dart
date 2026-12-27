@@ -102,8 +102,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                     colors: [
-                      AppTheme.primaryOrange,
-                      AppTheme.yellowPrimary,
+                      AppTheme.divineInk,
+                      Color(0xFF2F3A26),
                     ],
                   ),
                 ),
@@ -140,13 +140,20 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     Container(
                       width: 80,
                       height: 80,
+                      padding: const EdgeInsets.all(3),
                       decoration: BoxDecoration(
-                        color: AppTheme.white,
                         shape: BoxShape.circle,
-                        border: Border.all(color: AppTheme.white, width: 4),
+                        gradient: const LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            AppTheme.divineGoldLight,
+                            AppTheme.sacredCopper,
+                          ],
+                        ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.2),
+                            color: AppTheme.divineGold.withOpacity(0.4),
                             blurRadius: 15,
                             offset: const Offset(0, 5),
                           ),
@@ -169,10 +176,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                 ),
                               ),
                             )
-                          : const Icon(
-                              Icons.person,
-                              size: 40,
-                              color: AppTheme.primaryOrange,
+                          : Container(
+                              decoration: const BoxDecoration(
+                                color: AppTheme.divineSurface,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.person,
+                                size: 40,
+                                color: AppTheme.sacredCopper,
+                              ),
                             ),
                     ),
                     const SizedBox(width: 20),

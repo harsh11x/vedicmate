@@ -1,7 +1,7 @@
 name: vedicmate
 description: VedicMate — Spiritual technology connecting Clients and Pandits.
 publish_to: 'none'
-version: 1.0.0+16
+version: 1.0.0+17
 environment:
   sdk: '>=2.18.0 <3.0.0'
 
@@ -81,6 +81,9 @@ dev_dependencies:
   flutter_launcher_icons: ^0.13.1
 
 flutter:
+  # This project uses CocoaPods (not Swift Package Manager) for iOS plugins.
+  config:
+    enable-swift-package-manager: false
   uses-material-design: true
   generate: true
   assets:

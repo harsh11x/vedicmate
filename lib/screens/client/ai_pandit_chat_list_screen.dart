@@ -16,16 +16,18 @@ class AIPanditChatListScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           'Chat and Call',
-          style: GoogleFonts.outfit(
-            fontWeight: FontWeight.bold,
-            color: AppTheme.textBlack,
+          style: GoogleFonts.spaceGrotesk(
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.3,
+            color: AppTheme.divineInk,
           ),
         ),
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back_ios, color: AppTheme.textBlack),
+          icon: const Icon(Icons.arrow_back_ios_rounded,
+              color: AppTheme.divineInk),
           onPressed: () => context.pop(),
         ),
       ),
@@ -73,13 +75,15 @@ class PanditListTile extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).brightness == Brightness.dark
             ? AppTheme.white.withOpacity(0.08)
-            : AppTheme.white,
-        borderRadius: BorderRadius.circular(16),
+            : AppTheme.elevatedSurface,
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: AppTheme.divineInk.withOpacity(0.06)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 16,
+            offset: const Offset(0, 8),
+            spreadRadius: -6,
           ),
         ],
       ),
@@ -87,7 +91,7 @@ class PanditListTile extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onProfileTap,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(24),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Row(
@@ -95,7 +99,7 @@ class PanditListTile extends StatelessWidget {
               children: [
                 // Profile Pic
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(16),
                   child: pandit.profileImage.startsWith('assets')
                       ? Image.asset(
                           pandit.profileImage,
@@ -105,9 +109,9 @@ class PanditListTile extends StatelessWidget {
                           errorBuilder: (c, e, s) => Container(
                             width: 72,
                             height: 72,
-                            color: AppTheme.primaryOrange.withOpacity(0.2),
+                            color: AppTheme.divineGold.withOpacity(0.12),
                             child: const Icon(Icons.person,
-                                color: AppTheme.primaryOrange, size: 36),
+                                color: AppTheme.sacredCopper, size: 36),
                           ),
                         )
                       : Image.network(
@@ -118,9 +122,9 @@ class PanditListTile extends StatelessWidget {
                           errorBuilder: (c, e, s) => Container(
                             width: 72,
                             height: 72,
-                            color: AppTheme.primaryOrange.withOpacity(0.2),
+                            color: AppTheme.divineGold.withOpacity(0.12),
                             child: const Icon(Icons.person,
-                                color: AppTheme.primaryOrange, size: 36),
+                                color: AppTheme.sacredCopper, size: 36),
                           ),
                         ),
                 ),
@@ -137,8 +141,8 @@ class PanditListTile extends StatelessWidget {
                               pandit.name,
                               style: GoogleFonts.outfit(
                                 fontSize: 17,
-                                fontWeight: FontWeight.w700,
-                                color: AppTheme.textBlack,
+                                fontWeight: FontWeight.w800,
+                                color: AppTheme.divineInk,
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -148,8 +152,8 @@ class PanditListTile extends StatelessWidget {
                             padding: const EdgeInsets.symmetric(
                                 horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(
-                              color: AppTheme.accentGold.withOpacity(0.2),
-                              borderRadius: BorderRadius.circular(8),
+                              color: AppTheme.divineGold.withOpacity(0.12),
+                              borderRadius: BorderRadius.circular(99),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
@@ -161,8 +165,8 @@ class PanditListTile extends StatelessWidget {
                                   pandit.rating.toStringAsFixed(1),
                                   style: GoogleFonts.outfit(
                                     fontSize: 12,
-                                    fontWeight: FontWeight.w600,
-                                    color: AppTheme.textBlack,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppTheme.sacredCopper,
                                   ),
                                 ),
                               ],
@@ -175,8 +179,8 @@ class PanditListTile extends StatelessWidget {
                         pandit.publicCategory,
                         style: GoogleFonts.outfit(
                           fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: AppTheme.primaryOrange,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.sacredCopper,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -212,13 +216,13 @@ class PanditListTile extends StatelessWidget {
                                 ],
                               ),
                               style: OutlinedButton.styleFrom(
-                                foregroundColor: AppTheme.primaryOrange,
-                                side: const BorderSide(
-                                    color: AppTheme.primaryOrange),
+                                foregroundColor: AppTheme.divineInk,
+                                side: BorderSide(
+                                    color: AppTheme.divineInk.withOpacity(0.2)),
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 12, horizontal: 8),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                               ),
                             ),
@@ -243,12 +247,12 @@ class PanditListTile extends StatelessWidget {
                                 ],
                               ),
                               style: ElevatedButton.styleFrom(
-                                backgroundColor: AppTheme.primaryOrange,
-                                foregroundColor: Colors.white,
+                                backgroundColor: AppTheme.divineInk,
+                                foregroundColor: AppTheme.divineSurface,
                                 padding: const EdgeInsets.symmetric(
                                     vertical: 12, horizontal: 8),
                                 shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(12),
+                                  borderRadius: BorderRadius.circular(14),
                                 ),
                               ),
                             ),

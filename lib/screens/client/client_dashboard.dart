@@ -1,4 +1,3 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -15,6 +14,7 @@ import '../../providers/auth_provider.dart'; // Correctly placed import
 import 'remedies_screen.dart';
 import 'ai_pandit_chat_list_screen.dart';
 import '../shared/settings_screen.dart';
+import '../../widgets/liquid_glass.dart';
 
 class ClientDashboard extends ConsumerStatefulWidget {
   const ClientDashboard({super.key});
@@ -64,28 +64,9 @@ class _ClientDashboardState extends ConsumerState<ClientDashboard> {
           children: [
             // Parchment editorial background inspired by the reference.
             Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: isDark
-                        ? [
-                            const Color(0xFF0D0C0A),
-                            const Color(0xFF17130F),
-                            const Color(0xFF211B16),
-                          ]
-                        : [
-                            const Color(0xFFF7F1E8),
-                            const Color(0xFFF0E6D8),
-                          ],
-                  ),
-                ),
-              ),
-            ),
-            Positioned.fill(
-              child: IgnorePointer(
-                child: CustomPaint(painter: _ScribblePainter(isDark: isDark)),
+              child: WarmAuroraBackground(
+                isDark: isDark,
+                child: const SizedBox.expand(),
               ),
             ),
 
@@ -111,51 +92,33 @@ class _ClientDashboardState extends ConsumerState<ClientDashboard> {
               bottom: 20,
               left: 20,
               right: 20,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(36),
-                child: BackdropFilter(
-                  filter: ui.ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: isDark
-                          ? AppTheme.darkSurfaceRaised.withOpacity(0.84)
-                          : AppTheme.elevatedSurface.withOpacity(0.76),
-                      borderRadius: BorderRadius.circular(34),
-                      border: Border.all(
-                        color: isDark
-                            ? Colors.white.withOpacity(0.10)
-                            : AppTheme.divineInk.withOpacity(0.10),
-                        width: 1,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withOpacity(isDark ? 0.36 : 0.12),
-                          blurRadius: 34,
-                          offset: const Offset(0, 18),
-                          spreadRadius: -10,
-                        ),
-                        if (!isDark)
-                          BoxShadow(
-                            color: Colors.white.withOpacity(0.8),
-                            blurRadius: 1,
-                            offset: const Offset(0, 1),
-                          ),
-                      ],
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                        vertical: 12, horizontal: 14),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        _buildNavItem(Icons.home_rounded, 'Home', 0),
-                        _buildNavItem(Icons.chat_bubble_rounded, 'Chat', 1),
-                        _buildNavItem(Icons.video_library_rounded, 'Reels', 2),
-                        _buildNavItem(
-                            Icons.shopping_bag_rounded, 'Remedies', 3),
-                        _buildNavItem(Icons.person_rounded, 'Profile', 4),
-                      ],
-                    ),
+              child: LiquidGlass(
+                isDark: isDark,
+                blur: 26,
+                borderRadius: BorderRadius.circular(34),
+                tint: isDark
+                    ? AppTheme.darkSurfaceRaised
+                    : AppTheme.warmGlassGradient.last,
+                padding: const EdgeInsets.symmetric(
+                    vertical: 12, horizontal: 14),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(isDark ? 0.38 : 0.14),
+                    blurRadius: 34,
+                    offset: const Offset(0, 18),
+                    spreadRadius: -10,
                   ),
+                ],
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _buildNavItem(Icons.home_rounded, 'Home', 0),
+                    _buildNavItem(Icons.chat_bubble_rounded, 'Chat', 1),
+                    _buildNavItem(Icons.video_library_rounded, 'Reels', 2),
+                    _buildNavItem(
+                        Icons.shopping_bag_rounded, 'Remedies', 3),
+                    _buildNavItem(Icons.person_rounded, 'Profile', 4),
+                  ],
                 ),
               ),
             ),
@@ -459,99 +422,158 @@ class _HomeTabState extends ConsumerState<_HomeTab> {
           physics: const BouncingScrollPhysics(),
           slivers: [
             SliverToBoxAdapter(
-              child: _EditorialHomeHeader(
+              child: _ModernHomeHeader(
                 userName: userName.split(' ').first,
                 onWalletTap: () => context.push('/payment/wallet'),
                 onProfileTap: () => context.push('/settings'),
               )
                   .animate()
                   .fadeIn(duration: 520.ms, curve: Curves.easeOutCubic)
-                  .slideY(begin: -0.035, end: 0),
+                  .slideY(begin: -0.03, end: 0),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               sliver: SliverToBoxAdapter(
-                child: _ReferenceHeroCard(
+                child: _ModernHeroCard(
                   onTap: () => context.push('/live-pooja'),
                 )
                     .animate()
                     .fadeIn(
-                        delay: 120.ms,
+                        delay: 100.ms,
                         duration: 520.ms,
                         curve: Curves.easeOutCubic)
-                    .slideY(begin: 0.025, end: 0),
+                    .slideY(begin: 0.03, end: 0),
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+              sliver: SliverToBoxAdapter(
+                child: SizedBox(
+                  height: 118,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: _QuickActionCard(
+                          icon: Icons.temple_hindu_rounded,
+                          label: 'Live Pooja',
+                          subtitle: 'Join now',
+                          tint: AppTheme.divineGold,
+                          onTap: () => context.push('/live-pooja'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _QuickActionCard(
+                          icon: Icons.auto_awesome_rounded,
+                          label: 'Talk to Pandit',
+                          subtitle: 'Chat or call',
+                          tint: AppTheme.sacredCopper,
+                          onTap: () => context.push('/ai-pandits/all'),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: _QuickActionCard(
+                          icon: Icons.local_fire_department_rounded,
+                          label: 'Remedies',
+                          subtitle: 'Daily upay',
+                          tint: AppTheme.deepOlive,
+                          onTap: () => context.push('/remedies'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 28, 20, 0),
+              sliver: SliverToBoxAdapter(
+                child: const _ModernSectionHeader(
+                  title: 'Explore',
+                  subtitle: 'Ancient wisdom for your modern life',
+                ),
+              ),
+            ),
+            SliverPadding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
               sliver: SliverGrid(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 3,
-                  mainAxisSpacing: 8,
-                  crossAxisSpacing: 8,
-                  childAspectRatio: 0.82,
+                  mainAxisSpacing: 12,
+                  crossAxisSpacing: 12,
+                  childAspectRatio: 0.88,
                 ),
                 delegate: SliverChildListDelegate.fixed([
-                  _ReferenceServiceTile(
-                    title: 'Daily\nPractice',
-                    imagePath: 'assets/images/home_cards/temple_bg.png',
+                  _ModernServiceTile(
+                    icon: Icons.self_improvement_rounded,
+                    title: 'Daily Practice',
+                    subtitle: 'Habits & rituals',
                     onTap: () => context.push('/lifestyle/habits'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'Scripture\nLibrary',
-                    imagePath: 'assets/images/home_cards/vedic_books.png',
+                  _ModernServiceTile(
+                    icon: Icons.menu_book_rounded,
+                    title: 'Scriptures',
+                    subtitle: 'Sacred library',
                     onTap: () => context.push('/education/library'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'Yoga\nWellness',
-                    imagePath: 'assets/images/home_cards/vastu.png',
+                  _ModernServiceTile(
+                    icon: Icons.self_improvement,
+                    title: 'Yoga',
+                    subtitle: 'Wellness poses',
                     onTap: () => context.push('/education/yoga-poses'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'Reflection\nJournal',
-                    imagePath: 'assets/images/home_cards/kundli.png',
+                  _ModernServiceTile(
+                    icon: Icons.edit_note_rounded,
+                    title: 'Journal',
+                    subtitle: 'Reflections',
                     onTap: () => context.push('/lifestyle/journal'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'Relationship\nGuide',
-                    imagePath: 'assets/images/home_cards/zodiac_match.png',
+                  _ModernServiceTile(
+                    icon: Icons.favorite_rounded,
+                    title: 'Match Making',
+                    subtitle: 'Relationship',
                     onTap: () => context.push('/relationship/form'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'Remedy\nShop',
-                    imagePath: 'assets/images/home_cards/lal_kitab.png',
+                  _ModernServiceTile(
+                    icon: Icons.shopping_bag_rounded,
+                    title: 'Remedy Shop',
+                    subtitle: 'Pooja items',
                     onTap: () => context.push('/remedies'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'Culture\nTimeline',
-                    imagePath: 'assets/images/home_cards/numerology.png',
+                  _ModernServiceTile(
+                    icon: Icons.history_edu_rounded,
+                    title: 'Timeline',
+                    subtitle: 'Culture & history',
                     onTap: () => context.push('/history/timeline'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'Live\nGuides',
-                    imagePath: 'assets/images/home_cards/vedic_astrology.png',
+                  _ModernServiceTile(
+                    icon: Icons.groups_rounded,
+                    title: 'Live Guides',
+                    subtitle: 'Talk to pandits',
                     onTap: () => context.push('/ai-pandits/all'),
                   ),
-                  _ReferenceServiceTile(
-                    title: 'More\nTools',
-                    imagePath: 'assets/images/home_cards/more_services.png',
+                  _ModernServiceTile(
+                    icon: Icons.grid_view_rounded,
+                    title: 'More Tools',
+                    subtitle: 'Astrology & more',
                     onTap: () => context.push('/ai-pandits/all'),
                   ),
                 ]),
               ),
             ),
             SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 0),
               sliver: SliverToBoxAdapter(
-                child: _ReferenceConsultStrip(
+                child: _ModernConsultStrip(
                   onTap: () => context.push('/ai-pandits/all'),
                 )
                     .animate()
                     .fadeIn(
-                        delay: 300.ms,
+                        delay: 260.ms,
                         duration: 520.ms,
                         curve: Curves.easeOutCubic)
-                    .slideY(begin: 0.025, end: 0),
+                    .slideY(begin: 0.03, end: 0),
               ),
             ),
 
@@ -611,58 +633,46 @@ class _HomeTabState extends ConsumerState<_HomeTab> {
   }
 }
 
-class _HomeSectionHeader extends StatelessWidget {
+class _ModernSectionHeader extends StatelessWidget {
   final String title;
   final String? subtitle;
 
-  const _HomeSectionHeader({
+  const _ModernSectionHeader({
     required this.title,
     this.subtitle,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        Text(
+          title,
+          style: GoogleFonts.spaceGrotesk(
+            fontSize: 24,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.5,
+            color: AppTheme.divineInk,
+          ),
+        ),
+        if (subtitle != null)
+          Text(
+            subtitle!,
+            style: GoogleFonts.outfit(
+              fontSize: 13,
+              color: AppTheme.textGrey,
+            ),
+          ),
+        const SizedBox(height: 10),
         Container(
-          width: 4,
-          height: 42,
+          width: 44,
+          height: 4,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(99),
             gradient: const LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
               colors: [AppTheme.divineGold, AppTheme.sacredCopper],
             ),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: GoogleFonts.outfit(
-                  fontSize: 19,
-                  fontWeight: FontWeight.w800,
-                  color: AppTheme.divineInk,
-                  letterSpacing: -0.35,
-                ),
-              ),
-              if (subtitle != null) ...[
-                const SizedBox(height: 4),
-                Text(
-                  subtitle!,
-                  style: GoogleFonts.outfit(
-                    fontSize: 12,
-                    color: AppTheme.textGrey,
-                    height: 1.25,
-                  ),
-                ),
-              ],
-            ],
           ),
         ),
       ],
@@ -670,12 +680,78 @@ class _HomeSectionHeader extends StatelessWidget {
   }
 }
 
-class _EditorialHomeHeader extends StatelessWidget {
+class _QuickActionCard extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String subtitle;
+  final Color tint;
+  final VoidCallback onTap;
+
+  const _QuickActionCard({
+    required this.icon,
+    required this.label,
+    required this.subtitle,
+    required this.tint,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: LiquidGlass(
+        height: 118,
+        tint: Color.alphaBlend(tint.withOpacity(0.10), AppTheme.warmGlassGradient.last),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 10),
+        borderRadius: BorderRadius.circular(20),
+        blur: 18,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                color: tint.withOpacity(0.14),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, size: 20, color: tint),
+            ),
+            const Spacer(),
+            Text(
+              label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.outfit(
+                fontSize: 13,
+                height: 1.15,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.divineInk,
+              ),
+            ),
+            const SizedBox(height: 3),
+            Text(
+              subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.outfit(
+                fontSize: 10.5,
+                color: AppTheme.textGrey,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ModernHomeHeader extends StatelessWidget {
   final String userName;
   final VoidCallback onWalletTap;
   final VoidCallback onProfileTap;
 
-  const _EditorialHomeHeader({
+  const _ModernHomeHeader({
     required this.userName,
     required this.onWalletTap,
     required this.onProfileTap,
@@ -683,184 +759,136 @@ class _EditorialHomeHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final greeting = _greetingForHour(DateTime.now().hour);
+    final initial = userName.isEmpty ? 'U' : userName[0].toUpperCase();
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-      child: SizedBox(
-        height: 316,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-                child: CustomPaint(painter: _EditorialLinePainter())),
-            Positioned(
-              right: -18,
-              top: 44,
+      padding: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+      child: Row(
+        children: [
+          GestureDetector(
+            onTap: onProfileTap,
+            child: Container(
+              width: 56,
+              height: 56,
+              padding: const EdgeInsets.all(2.5),
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [AppTheme.divineGoldLight, AppTheme.sacredCopper],
+                ),
+              ),
               child: Container(
-                width: 128,
-                height: 128,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: const Color(0xFFC99A4A).withOpacity(0.42),
+                  color: AppTheme.divineInk,
                 ),
-              ),
-            ),
-            Positioned(
-              right: -50,
-              bottom: -10,
-              top: -10,
-              width: 320,
-              child: Opacity(
-                opacity: 0.95,
-                child: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return RadialGradient(
-                      center: const Alignment(0.3, 0.0),
-                      radius: 0.65,
-                      colors: [Colors.white, Colors.white.withOpacity(0.0)],
-                      stops: const [0.4, 1.0],
-                    ).createShader(bounds);
-                  },
-                  blendMode: BlendMode.dstIn,
-                  child: Image.asset(
-                    'assets/images/home_cards/temple_bg.png',
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              right: 0,
-              top: 10,
-              child: Row(
-                children: [
-                  _HeaderIconButton(
-                      icon: Icons.account_balance_wallet_outlined,
-                      onTap: onWalletTap),
-                  const SizedBox(width: 12),
-                  _HeaderIconButton(
-                      icon: Icons.person_outline_rounded, onTap: onProfileTap),
-                ],
-              ),
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.58,
-                  height: 52,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      'Welcome, $userName',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: GoogleFonts.cormorantGaramond(
-                        fontSize: 30,
-                        fontWeight: FontWeight.w800,
-                        fontStyle: FontStyle.italic,
-                        letterSpacing: -0.3,
-                        color: const Color(0xFF1B1712),
-                        height: 1.0,
-                      ),
+                child: Center(
+                  child: Text(
+                    initial,
+                    style: GoogleFonts.spaceGrotesk(
+                      color: AppTheme.divineGoldLight,
+                      fontSize: 21,
+                      fontWeight: FontWeight.w800,
                     ),
                   ),
                 ),
-                const SizedBox(height: 40),
-                Text.rich(
-                  TextSpan(
-                    children: [
-                      TextSpan(text: 'Ancient ', style: _headlineStyle()),
-                      TextSpan(
-                          text: 'wisdom.\n',
-                          style: _headlineStyle(italic: true)),
-                      TextSpan(text: 'Modern ', style: _headlineStyle()),
-                      TextSpan(
-                          text: 'connections.',
-                          style: _headlineStyle(italic: true)),
-                    ],
-                  ),
-                ),
-                const SizedBox(height: 18),
-                Container(
-                  width: 60,
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFC79A52),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                const SizedBox(height: 20),
+              ),
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  'Discover yourself.\nFind your perfect match.\nLive in harmony.',
+                  'Namaste, $userName',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.spaceGrotesk(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.4,
+                    color: AppTheme.divineInk,
+                  ),
+                ),
+                const SizedBox(height: 3),
+                Text(
+                  '$greeting · your day in the stars',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.outfit(
-                    fontSize: 14,
-                    color: const Color(0xFF5F574D),
-                    height: 1.62,
-                    letterSpacing: 0.1,
+                    fontSize: 12.5,
+                    color: AppTheme.textGrey,
                   ),
                 ),
               ],
             ),
-          ],
-        ),
+          ),
+          const SizedBox(width: 10),
+          _HeaderRoundButton(
+            icon: Icons.account_balance_wallet_outlined,
+            onTap: onWalletTap,
+          ),
+        ],
       ),
-    );
-  }
-
-  TextStyle _headlineStyle({bool italic = false}) {
-    return GoogleFonts.cormorantGaramond(
-      fontSize: 36,
-      fontStyle: italic ? FontStyle.italic : FontStyle.normal,
-      fontWeight: italic ? FontWeight.w500 : FontWeight.w600,
-      color: italic ? const Color(0xFFC79A52) : const Color(0xFF1B1712),
-      height: 1.04,
     );
   }
 }
 
-class _HeaderIconButton extends StatelessWidget {
+String _greetingForHour(int hour) {
+  if (hour < 12) return 'Good morning';
+  if (hour < 17) return 'Good afternoon';
+  return 'Good evening';
+}
+
+class _HeaderRoundButton extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
 
-  const _HeaderIconButton({required this.icon, required this.onTap});
+  const _HeaderRoundButton({required this.icon, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.7),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.32)),
-        ),
-        child: Icon(icon, size: 22, color: const Color(0xFF1E1914)),
+      child: LiquidGlass(
+        width: 44,
+        height: 44,
+        borderRadius: BorderRadius.circular(15),
+        blur: 16,
+        tint: AppTheme.warmGlassGradient.last,
+        child: Icon(icon, size: 20, color: AppTheme.divineInk),
       ),
     );
   }
 }
 
-class _ReferenceHeroCard extends StatelessWidget {
+class _ModernHeroCard extends StatelessWidget {
   final VoidCallback onTap;
 
-  const _ReferenceHeroCard({required this.onTap});
+  const _ModernHeroCard({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 224,
+        height: 206,
         decoration: BoxDecoration(
-          color: const Color(0xFF111111),
-          borderRadius: BorderRadius.circular(34),
+          gradient: const LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [Color(0xFF14120E), Color(0xFF2F3A26)],
+          ),
+          borderRadius: BorderRadius.circular(30),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.15),
-              blurRadius: 30,
-              offset: const Offset(0, 10),
+              color: const Color(0xFF14120E).withOpacity(0.30),
+              blurRadius: 34,
+              offset: const Offset(0, 18),
+              spreadRadius: -8,
             ),
           ],
         ),
@@ -868,51 +896,44 @@ class _ReferenceHeroCard extends StatelessWidget {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            Positioned.fill(child: CustomPaint(painter: _ZodiacLinePainter())),
             Positioned(
-              right: -40,
-              top: -20,
-              bottom: -20,
-              width: 280,
-              child: ShaderMask(
-                shaderCallback: (Rect bounds) {
-                  return const LinearGradient(
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                    colors: [Colors.transparent, Colors.white],
-                    stops: [0.0, 0.3],
-                  ).createShader(bounds);
-                },
-                blendMode: BlendMode.dstIn,
-                child: Image.asset(
-                  'assets/images/home_cards/live_pooja.png',
-                  fit: BoxFit.cover,
+              right: -46,
+              top: -46,
+              child: Container(
+                width: 180,
+                height: 180,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                      color: AppTheme.divineGold.withOpacity(0.25), width: 1),
                 ),
               ),
             ),
             Positioned(
-              right: 28,
-              top: 36,
+              right: 26,
+              top: 40,
               child: Container(
-                width: 150,
-                height: 150,
+                width: 96,
+                height: 96,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white10),
+                  color: AppTheme.divineGold.withOpacity(0.14),
+                  border: Border.all(
+                      color: AppTheme.divineGold.withOpacity(0.4)),
                 ),
-                child: Center(
-                  child: Container(
-                    width: 54,
-                    height: 54,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: const Color(0xFF1B1915),
-                      border: Border.all(
-                          color: const Color(0xFFC79A4D).withOpacity(0.42)),
-                    ),
-                    child: const Icon(Icons.temple_hindu_rounded,
-                        color: Color(0xFFC79A4D), size: 20),
-                  ),
+                child: const Icon(Icons.temple_hindu_rounded,
+                    color: AppTheme.divineGoldLight, size: 34),
+              ),
+            ),
+            Positioned(
+              right: -20,
+              bottom: -30,
+              child: Container(
+                width: 140,
+                height: 140,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppTheme.sacredCopper.withOpacity(0.16),
                 ),
               ),
             ),
@@ -921,57 +942,75 @@ class _ReferenceHeroCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('Live',
-                      style: GoogleFonts.caveat(
-                          fontSize: 28,
-                          color: const Color(0xFFC79A52),
-                          height: 0.94)),
-                  const SizedBox(height: 10),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      color: AppTheme.divineGold.withOpacity(0.16),
+                      borderRadius: BorderRadius.circular(99),
+                      border: Border.all(
+                          color: AppTheme.divineGold.withOpacity(0.45)),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.circle,
+                            size: 8, color: AppTheme.divineGoldLight),
+                        const SizedBox(width: 6),
+                        Text(
+                          'LIVE POOJA',
+                          style: GoogleFonts.outfit(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w800,
+                            letterSpacing: 1.2,
+                            color: AppTheme.divineGoldLight,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Spacer(),
                   Text(
-                    'POOJA',
-                    style: GoogleFonts.outfit(
-                      fontSize: 30,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 1.5,
+                    'Sacred rituals,\nstreamed live.',
+                    style: GoogleFonts.spaceGrotesk(
+                      fontSize: 27,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.6,
+                      height: 1.05,
                       color: Colors.white,
                     ),
                   ),
-                  const SizedBox(height: 14),
-                  SizedBox(
-                    width: 190,
-                    child: Text(
-                      'Join sacred rituals live\nwith Vedic blessings.',
-                      style: GoogleFonts.outfit(
-                        fontSize: 15,
-                        color: Colors.white70,
-                        height: 1.55,
-                      ),
+                  const SizedBox(height: 10),
+                  Text(
+                    'Join temple ceremonies and receive live Vedic blessings from anywhere.',
+                    style: GoogleFonts.outfit(
+                      fontSize: 13.5,
+                      height: 1.4,
+                      color: Colors.white.withOpacity(0.78),
                     ),
                   ),
                   const Spacer(),
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 22, vertical: 14),
+                        horizontal: 20, vertical: 11),
                     decoration: BoxDecoration(
+                      color: AppTheme.divineGold,
                       borderRadius: BorderRadius.circular(99),
-                      border: Border.all(
-                          color: const Color(0xFFC79A52).withOpacity(0.86)),
-                      color: Colors.white.withOpacity(0.04),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'Join Live Pooja',
+                          'Join Live',
                           style: GoogleFonts.outfit(
-                            color: const Color(0xFFC79A52),
+                            color: AppTheme.divineInk,
                             fontSize: 13,
-                            fontWeight: FontWeight.w600,
+                            fontWeight: FontWeight.w800,
                           ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: 8),
                         const Icon(Icons.arrow_forward_rounded,
-                            color: Color(0xFFC79A52), size: 18),
+                            color: AppTheme.divineInk, size: 16),
                       ],
                     ),
                   ),
@@ -985,14 +1024,16 @@ class _ReferenceHeroCard extends StatelessWidget {
   }
 }
 
-class _ReferenceServiceTile extends StatelessWidget {
+class _ModernServiceTile extends StatelessWidget {
+  final IconData icon;
   final String title;
-  final String imagePath;
+  final String subtitle;
   final VoidCallback onTap;
 
-  const _ReferenceServiceTile({
+  const _ModernServiceTile({
+    required this.icon,
     required this.title,
-    required this.imagePath,
+    required this.subtitle,
     required this.onTap,
   });
 
@@ -1000,60 +1041,47 @@ class _ReferenceServiceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: const Color(0xFFF8F0E4).withOpacity(0.70),
-          borderRadius: BorderRadius.circular(11),
-          border: Border.all(
-              color: const Color(0xFFB8A88E).withOpacity(0.34), width: 0.8),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(
+      child: LiquidGlass(
+        borderRadius: BorderRadius.circular(20),
+        blur: 16,
+        tint: AppTheme.warmGlassGradient.last,
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Positioned(
-              right: -20,
-              bottom: -20,
-              child: Opacity(
-                opacity: 0.95,
-                child: ShaderMask(
-                  shaderCallback: (Rect bounds) {
-                    return RadialGradient(
-                      center: Alignment.center,
-                      radius: 0.55,
-                      colors: [Colors.white, Colors.white.withOpacity(0.0)],
-                      stops: const [0.5, 1.0],
-                    ).createShader(bounds);
-                  },
-                  blendMode: BlendMode.dstIn,
-                  child: Image.asset(
-                    imagePath,
-                    width: 150,
-                    height: 150,
-                    fit: BoxFit.cover,
-                  ),
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [Color(0xFFFFF3E0), Color(0xFFF7E3C0)],
                 ),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, size: 19, color: AppTheme.sacredCopper),
+            ),
+            const Spacer(),
+            Text(
+              title,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.outfit(
+                fontSize: 12.5,
+                height: 1.12,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.divineInk,
               ),
             ),
-            Positioned.fill(child: CustomPaint(painter: _TileSketchPainter())),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(10, 10, 8, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    title.toUpperCase(),
-                    style: GoogleFonts.outfit(
-                      fontSize: 10.5,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 0.28,
-                      color: const Color(0xFF1F1B16),
-                      height: 1.08,
-                    ),
-                  ),
-                  const Spacer(),
-                  const Icon(Icons.arrow_forward_rounded,
-                      size: 14, color: Color(0xFF8A6A38)),
-                ],
+            const SizedBox(height: 3),
+            Text(
+              subtitle,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: GoogleFonts.outfit(
+                fontSize: 10,
+                color: AppTheme.textGrey,
               ),
             ),
           ],
@@ -1063,196 +1091,90 @@ class _ReferenceServiceTile extends StatelessWidget {
   }
 }
 
-class _ReferenceConsultStrip extends StatelessWidget {
+class _ModernConsultStrip extends StatelessWidget {
   final VoidCallback onTap;
 
-  const _ReferenceConsultStrip({required this.onTap});
+  const _ModernConsultStrip({required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        height: 52,
-        padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
+        height: 74,
+        padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
         decoration: BoxDecoration(
-          color: const Color(0xFFF8F0E4).withOpacity(0.66),
-          borderRadius: BorderRadius.circular(99),
-          border: Border.all(color: const Color(0xFFB8A88E).withOpacity(0.42)),
+          gradient: const LinearGradient(
+            begin: Alignment.centerLeft,
+            end: Alignment.centerRight,
+            colors: [AppTheme.divineInk, Color(0xFF2B2530)],
+          ),
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+              color: AppTheme.divineInk.withOpacity(0.25),
+              blurRadius: 20,
+              offset: const Offset(0, 10),
+              spreadRadius: -6,
+            ),
+          ],
         ),
         child: Row(
           children: [
             Container(
-              width: 38,
-              height: 38,
-              decoration: const BoxDecoration(
-                  color: Color(0xFF181511), shape: BoxShape.circle),
-              child: const Icon(Icons.auto_awesome_rounded,
-                  color: Color(0xFFC79A4D), size: 18),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: RichText(
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: 'YOUR JOURNEY WRITTEN IN THE STARS.\n',
-                      style: GoogleFonts.outfit(
-                        fontSize: 10,
-                        letterSpacing: 1.3,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF534A40),
-                      ),
-                    ),
-                    TextSpan(
-                      text: "Let's walk it together.",
-                      style: GoogleFonts.caveat(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w600,
-                          color: const Color(0xFFB5833A)),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              width: 52,
+              height: 52,
               decoration: BoxDecoration(
-                  color: const Color(0xFFC79A4D),
-                  borderRadius: BorderRadius.circular(99)),
-              child: Row(
+                shape: BoxShape.circle,
+                border:
+                    Border.all(color: AppTheme.divineGold.withOpacity(0.5)),
+                color: AppTheme.divineGold.withOpacity(0.12),
+              ),
+              child: const Icon(Icons.auto_awesome_rounded,
+                  color: AppTheme.divineGoldLight, size: 22),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'CONSULT NOW',
+                    'Your journey written in the stars',
                     style: GoogleFonts.outfit(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.5),
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: Colors.white,
+                      letterSpacing: -0.2,
+                    ),
                   ),
-                  const SizedBox(width: 8),
-                  const Icon(Icons.arrow_forward_rounded,
-                      color: Colors.white, size: 14),
+                  const SizedBox(height: 3),
+                  Text(
+                    'Consult our Vedic guides — chat or call anytime',
+                    style: GoogleFonts.outfit(
+                      fontSize: 12,
+                      color: Colors.white.withOpacity(0.7),
+                    ),
+                  ),
                 ],
               ),
+            ),
+            const SizedBox(width: 8),
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppTheme.divineGold,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: const Icon(Icons.arrow_forward_rounded,
+                  color: AppTheme.divineInk, size: 19),
             ),
           ],
         ),
       ),
     );
   }
-}
-
-class _ScribblePainter extends CustomPainter {
-  final bool isDark;
-
-  const _ScribblePainter({required this.isDark});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withOpacity(0.10)
-      ..strokeWidth = 1.2
-      ..style = PaintingStyle.stroke;
-
-    final path = Path()
-      ..moveTo(size.width * 0.1, 100)
-      ..quadraticBezierTo(size.width * 0.4, 20, size.width * 0.9, 160)
-      ..moveTo(size.width * 0.2, 500)
-      ..quadraticBezierTo(size.width * 0.6, 400, size.width * 0.95, 650)
-      ..moveTo(0, 900)
-      ..quadraticBezierTo(size.width * 0.5, 760, size.width, 1000);
-
-    canvas.drawPath(path, paint);
-
-    final finePaint = Paint()
-      ..color = (isDark ? Colors.white : Colors.black).withOpacity(0.06)
-      ..strokeWidth = 0.65
-      ..style = PaintingStyle.stroke;
-
-    for (var i = 0; i < 7; i++) {
-      final y = 190.0 + (i * 112);
-      canvas.drawLine(
-        Offset(size.width * 0.62, y),
-        Offset(size.width * 0.98, y + 76),
-        finePaint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ScribblePainter oldDelegate) {
-    return oldDelegate.isDark != isDark;
-  }
-}
-
-class _EditorialLinePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFF1F1B16).withOpacity(0.10)
-      ..strokeWidth = 0.7
-      ..style = PaintingStyle.stroke;
-    for (var i = 0; i < 9; i++) {
-      final startX = size.width * (0.34 + i * 0.045);
-      canvas.drawLine(
-        Offset(startX, 0),
-        Offset(size.width * (0.56 + i * 0.06), size.height * 0.74),
-        paint,
-      );
-    }
-    canvas.drawCircle(Offset(size.width * 0.62, size.height * 0.24), 62, paint);
-    canvas.drawLine(Offset(size.width * 0.48, size.height * 0.06),
-        Offset(size.width * 0.88, size.height * 0.04), paint);
-    canvas.drawLine(Offset(size.width * 0.54, size.height * 0.36),
-        Offset(size.width * 0.94, size.height * 0.28), paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _ZodiacLinePainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width * 0.72, size.height * 0.52);
-    final paint = Paint()
-      ..color = const Color(0xFFC79A4D).withOpacity(0.22)
-      ..strokeWidth = 0.8
-      ..style = PaintingStyle.stroke;
-    for (final radius in [40.0, 62.0, 84.0]) {
-      canvas.drawCircle(center, radius, paint);
-    }
-    for (var i = 0; i < 12; i++) {
-      final angle = i * math.pi / 6;
-      final p1 = center + Offset(math.cos(angle) * 40, math.sin(angle) * 40);
-      final p2 = center + Offset(math.cos(angle) * 88, math.sin(angle) * 88);
-      canvas.drawLine(p1, p2, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-class _TileSketchPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = const Color(0xFF1F1B16).withOpacity(0.055)
-      ..strokeWidth = 0.55
-      ..style = PaintingStyle.stroke;
-    canvas.drawCircle(Offset(size.width * 0.78, size.height * 0.25), 34, paint);
-    canvas.drawLine(Offset(size.width * 0.45, 0),
-        Offset(size.width, size.height * 0.58), paint);
-    canvas.drawLine(Offset(size.width * 0.08, size.height),
-        Offset(size.width * 0.88, size.height * 0.10), paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 class _ActionCardV2 extends StatelessWidget {
@@ -1712,11 +1634,7 @@ class _ChatTab extends ConsumerWidget {
     final chatService = ref.watch(chatServiceProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Chat'),
-        backgroundColor: AppTheme.white,
-        elevation: 0,
-      ),
+      backgroundColor: Colors.transparent,
       body: StreamBuilder<List<Map<String, dynamic>>>(
         stream: chatService.getUserChatRooms(),
         builder: (context, snapshot) {
@@ -1733,30 +1651,41 @@ class _ChatTab extends ConsumerWidget {
           final chatRooms = snapshot.data ?? [];
 
           return CustomScrollView(
+            physics: const BouncingScrollPhysics(),
             slivers: [
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 16),
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Start a conversation',
-                        style: GoogleFonts.outfit(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: AppTheme.textBlack,
+                        'Messages',
+                        style: GoogleFonts.spaceGrotesk(
+                          fontSize: 30,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.6,
+                          color: AppTheme.divineInk,
                         ),
                       ),
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 5),
                       Text(
-                        'Chat with our AI-powered expert pandits',
+                        'Chat or call with our Vedic guides',
                         style: GoogleFonts.outfit(
                           fontSize: 14,
                           color: AppTheme.textGrey,
                         ),
                       ),
                     ],
+                  ),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 24, 20, 10),
+                sliver: SliverToBoxAdapter(
+                  child: _ChatSectionLabel(
+                    title: 'Meet your guides',
+                    trailing: '${AIPandits.allPandits.length} available',
                   ),
                 ),
               ),
@@ -1782,15 +1711,11 @@ class _ChatTab extends ConsumerWidget {
               ),
               if (chatRooms.isNotEmpty) ...[
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 10),
                   sliver: SliverToBoxAdapter(
-                    child: Text(
-                      'Your Chats',
-                      style: GoogleFonts.outfit(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: AppTheme.textBlack,
-                      ),
+                    child: _ChatSectionLabel(
+                      title: 'Your chats',
+                      trailing: '${chatRooms.length}',
                     ),
                   ),
                 ),
@@ -1813,28 +1738,89 @@ class _ChatTab extends ConsumerWidget {
                                 .value as String? ??
                             'Pandit';
 
-                        return Card(
+                        final lastMessage =
+                            chatRoom['lastMessage'] ?? 'No messages yet';
+
+                        return Container(
                           margin: const EdgeInsets.only(bottom: 12),
-                          child: ListTile(
-                            leading: CircleAvatar(
-                              backgroundColor:
-                                  AppTheme.primaryOrange.withOpacity(0.2),
-                              child: Icon(Icons.person,
-                                  color: AppTheme.primaryOrange),
+                          decoration: BoxDecoration(
+                            color: AppTheme.elevatedSurface,
+                            borderRadius: BorderRadius.circular(22),
+                            border: Border.all(
+                                color: AppTheme.divineInk.withOpacity(0.06)),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.04),
+                                blurRadius: 14,
+                                offset: const Offset(0, 8),
+                                spreadRadius: -6,
+                              ),
+                            ],
+                          ),
+                          child: Material(
+                            color: Colors.transparent,
+                            child: InkWell(
+                              onTap: () =>
+                                  context.push('/chat/${chatRoom['id']}'),
+                              borderRadius: BorderRadius.circular(22),
+                              child: Padding(
+                                padding: const EdgeInsets.all(14),
+                                child: Row(
+                                  children: [
+                                    Container(
+                                      width: 48,
+                                      height: 48,
+                                      decoration: BoxDecoration(
+                                        gradient: const LinearGradient(
+                                          begin: Alignment.topLeft,
+                                          end: Alignment.bottomRight,
+                                          colors: [
+                                            AppTheme.divineInk,
+                                            AppTheme.mantraBlue,
+                                          ],
+                                        ),
+                                        borderRadius:
+                                            BorderRadius.circular(16),
+                                      ),
+                                      child: const Icon(
+                                          Icons.person_rounded,
+                                          color: AppTheme.divineGoldLight,
+                                          size: 22),
+                                    ),
+                                    const SizedBox(width: 14),
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            otherParticipantName,
+                                            style: GoogleFonts.outfit(
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 15,
+                                              color: AppTheme.divineInk,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 3),
+                                          Text(
+                                            lastMessage.toString(),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: GoogleFonts.outfit(
+                                              fontSize: 13,
+                                              color: AppTheme.textGrey,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    const Icon(Icons.chevron_right_rounded,
+                                        color: AppTheme.textLight, size: 20),
+                                  ],
+                                ),
+                              ),
                             ),
-                            title: Text(
-                              otherParticipantName,
-                              style:
-                                  const TextStyle(fontWeight: FontWeight.w600),
-                            ),
-                            subtitle: Text(
-                              chatRoom['lastMessage'] ?? 'No messages yet',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            trailing: Icon(Icons.chevron_right),
-                            onTap: () =>
-                                context.push('/chat/${chatRoom['id']}'),
                           ),
                         );
                       },
@@ -1848,6 +1834,47 @@ class _ChatTab extends ConsumerWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _ChatSectionLabel extends StatelessWidget {
+  final String title;
+  final String? trailing;
+
+  const _ChatSectionLabel({required this.title, this.trailing});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Text(
+          title,
+          style: GoogleFonts.spaceGrotesk(
+            fontSize: 17,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.3,
+            color: AppTheme.divineInk,
+          ),
+        ),
+        const Spacer(),
+        if (trailing != null)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            decoration: BoxDecoration(
+              color: AppTheme.divineGold.withOpacity(0.12),
+              borderRadius: BorderRadius.circular(99),
+            ),
+            child: Text(
+              trailing!,
+              style: GoogleFonts.outfit(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                color: AppTheme.sacredCopper,
+              ),
+            ),
+          ),
+      ],
     );
   }
 }
@@ -2703,65 +2730,6 @@ class _FeaturedAIPanditCard extends StatelessWidget {
                     ],
                   ),
                 ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-// Quick Action Card
-class _QuickActionCard extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final Color color;
-  final VoidCallback onTap;
-
-  const _QuickActionCard({
-    required this.icon,
-    required this.label,
-    required this.color,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: AppTheme.white,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: color.withOpacity(0.3),
-            width: 1.5,
-          ),
-        ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                color: color.withOpacity(0.1),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(icon, color: color, size: 24),
-            ),
-            const SizedBox(height: 8),
-            FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                label,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 11,
-                    ),
-                textAlign: TextAlign.center,
-                maxLines: 2,
               ),
             ),
           ],

@@ -84,10 +84,11 @@ class _AllAIPanditsScreenState extends State<AllAIPanditsScreen> {
               titlePadding: const EdgeInsets.only(left: 20, bottom: 16),
               title: Text(
                 'Sacred Guides',
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.spaceGrotesk(
                   fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.neutralDark,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: -0.5,
+                  color: AppTheme.divineInk,
                 ),
               ),
               background: Container(color: AppTheme.forestBackground),
@@ -344,16 +345,16 @@ class _AIPanditGridCard extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
                             Expanded(
-                              child: Text(
-                                pandit.name,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: GoogleFonts.outfit(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: AppTheme.neutralDark,
-                                ),
-                              ),
+                              child:                        Text(
+                          pandit.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: GoogleFonts.outfit(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.divineInk,
+                          ),
+                        ),
                             ),
                             Text(
                               '₹${pandit.ratePerMinute.toInt()}/min',

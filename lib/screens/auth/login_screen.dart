@@ -11,6 +11,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import '../../providers/auth_provider.dart';
 import '../../services/notification_service.dart';
+import '../../widgets/liquid_glass.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -137,16 +138,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with TickerProviderSt
       ),
       body: Stack(
         children: [
-          // Background Pattern (subtle gradient/color only)
-          Positioned.fill(
-             child: Container(color: Colors.transparent), // Placeholder if needed, or just remove
+          // Warm liquid-glass aurora backdrop
+          const Positioned.fill(
+            child: WarmAuroraBackground(child: SizedBox.expand()),
           ),
           
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.symmetric(horizontal: 24, vertical: isIOS ? 8 : 24),
-                child: Column(
+                padding: EdgeInsets.symmetric(horizontal: 20, vertical: isIOS ? 8 : 20),
+                child: LiquidGlass(
+                  borderRadius: BorderRadius.circular(34),
+                  blur: 26,
+                  tint: AppTheme.warmGlassGradient.last,
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 16),
+                  child: Column(
                   children: [
                     // 1. Logo
                     SizedBox(
@@ -288,6 +294,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> with TickerProviderSt
                     
                     SizedBox(height: spacingLarge),
                   ],
+                ),
                 ),
               ),
             ),
